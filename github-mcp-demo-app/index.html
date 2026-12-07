@@ -7,15 +7,54 @@
   <style>
     body {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
       margin: 0;
       font-family: system-ui, sans-serif;
     }
+    #todo-form { display: flex; gap: 8px; }
+    #todo-list { list-style: none; padding: 0; margin: 16px 0 0; min-width: 280px; }
+    #todo-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; }
+    #todo-list li span { cursor: pointer; }
+    #todo-list li.done span { text-decoration: line-through; color: #888; }
   </style>
 </head>
 <body>
   <h1>Hello, World!</h1>
+
+  <form id="todo-form">
+    <input id="todo-input" type="text" placeholder="할 일을 입력하세요" autocomplete="off">
+    <button type="submit">추가</button>
+  </form>
+  <ul id="todo-list"></ul>
+
+  <script>
+    const form = document.getElementById('todo-form');
+    const input = document.getElementById('todo-input');
+    const list = document.getElementById('todo-list');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+
+      const li = document.createElement('li');
+      const span = document.createElement('span');
+      span.textContent = text;
+      span.addEventListener('click', () => li.classList.toggle('done'));
+
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.textContent = '삭제';
+      del.addEventListener('click', () => li.remove());
+
+      li.append(span, del);
+      list.append(li);
+      input.value = '';
+      input.focus();
+    });
+  </script>
 </body>
 </html>
